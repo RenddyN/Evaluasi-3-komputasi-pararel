@@ -1,0 +1,4 @@
+method,events,pump_on,valve_a_open,valve_b_open,alarms,time_seconds,speedup
+Sequential Control,128,59,31,28,0,3.338130,1.00
+Parallel Static,128,59,31,28,0,1.328094,2.51
+Parallel Dynamic,128,59,31,28,0,1.452118,2.30

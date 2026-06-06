@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Parallel Pump-Valve Controller Simulation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Parallel Pump-Valve Controller Simulation</h1>
+        <p>Mini Project Komputasi Paralel</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Identitas</h2>
+            <p><strong>Nama:</strong> Renddy Nurcahya</p>
+            <p><strong>NRP:</strong> 152020060</p>
+            <p><strong>Kelas:</strong> CC</p>
+        </section>
+
+        <section>
+            <h2>Deskripsi Proyek</h2>
+            <p>
+                Proyek ini merupakan simulasi logic control untuk beberapa channel micro-pump dan solenoid valve.
+                Setiap channel menjalankan proses pembacaan sensor simulasi, pengambilan keputusan kontrol,
+                aktivasi pump/valve, dan pencatatan hasil.
+            </p>
+            <p>
+                Proyek ini mengacu pada konsep CuffnCode yang menampilkan rancangan sistem kontrol
+                untuk solenoid valve dan DC micro-pump. Implementasi dilakukan dalam bentuk logic code
+                agar dapat menunjukkan konsep komputasi paralel tanpa rangkaian fisik.
+            </p>
+        </section>
+
+        <section>
+            <h2>Metode yang Dibandingkan</h2>
+            <ol>
+                <li>Sequential Control</li>
+                <li>Parallel Static Distribution</li>
+                <li>Parallel Dynamic Distribution</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Cara Menjalankan Program</h2>
+            <pre><code>pip install -r requirements.txt
+python src/main.py --channels 16 --cycles 8 --workers 4 --delay-ms 25</code></pre>
+        </section>
+
+        <section>
+            <h2>Hasil Pengujian</h2>
+            <p>Pengujian dilakukan dengan parameter:</p>
+            <ul>
+                <li>Channels = 16</li>
+                <li>Cycles = 8</li>
+                <li>Workers = 4</li>
+                <li>Delay = 25 ms</li>
+            </ul>
+
+            <table>
+                <tr>
+                    <th>Method</th>
+                    <th>Events</th>
+                    <th>Pump ON</th>
+                    <th>Alarms</th>
+                    <th>Time (s)</th>
+                    <th>Speedup</th>
+                </tr>
+                <tr>
+    <td>Sequential Control</td>
+    <td>128</td>
+    <td>59</td>
+    <td>0</td>
+    <td>3.338130</td>
+    <td>1.00</td>
+</tr>
+<tr>
+    <td>Parallel Static</td>
+    <td>128</td>
+    <td>59</td>
+    <td>0</td>
+    <td>1.328094</td>
+    <td>2.51</td>
+</tr>
+<tr>
+    <td>Parallel Dynamic</td>
+    <td>128</td>
+    <td>59</td>
+    <td>0</td>
+    <td>1.452118</td>
+    <td>2.30</td>
+</tr>
+            </table>
+        </section>
+
+        <section>
+            <h2>Grafik Hasil</h2>
+            <img src="assets/pump_valve_chart.png" alt="Grafik hasil simulasi pump-valve">
+        </section>
+
+        <section>
+            <h2>Analisis Hasil</h2>
+            <p>
+    Seluruh metode menghasilkan jumlah event, aktivasi pump, dan alarm yang sama,
+    yaitu 128 event, 59 aktivasi pump, dan 0 alarm. Hal ini menunjukkan bahwa
+    perubahan metode eksekusi tidak mengubah hasil logic control.
+</p>
+<p>
+    Metode sequential membutuhkan waktu paling lama, yaitu 3.262920 detik.
+    Metode parallel static membutuhkan waktu 2.534128 detik, sedangkan
+    parallel dynamic membutuhkan waktu 2.486046 detik.
+</p>
+<p>
+    Parallel dynamic menjadi metode tercepat dengan speedup 1.31 kali dibandingkan
+    sequential. Hasil ini menunjukkan bahwa pembagian pekerjaan secara paralel
+    dapat mengurangi waktu eksekusi pada simulasi channel pump-valve yang bersifat
+    independen.
+</p>
+        </section>
+
+        <section>
+            <h2>Kesimpulan</h2>
+            <p>
+                Proyek ini menunjukkan bahwa simulasi kontrol beberapa channel pump-valve dapat dipercepat
+                menggunakan pendekatan parallel. Pendekatan ini sesuai untuk pekerjaan yang terdiri dari
+                beberapa channel independen.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>IFB 206 Komputasi Paralel</p>
+    </footer>
+</body>
+</html>
